@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio1</title>
+    <link rel="stylesheet" type="text/css" href="/static/css/style.css">
+</head>
+<body>
+<div class="contenedor">
+    <div>
+    <h1>Formulario de Notas</h1>
+    <form action ="/ejercicio1" method="POST">
+        <div><a href="/" class="btn">Ejercicios</a></div>
+        <br>
+        <div>
+            <label for="nota1">Nota 1:</label>
+            <input type="number" id="nota1" name="nota1" required>
+        </div>
+        <br>
+        <div>
+        <label for="nota2">Nota 2:</label>
+        <input type="number" id="nota2" name="nota2" required>
+        </div>
+        <br>
+        <div>
+        <label for="nota3">Nota 3:</label>
+        <input type="number" id="nota3" name="nota3" required>
+        </div>
+        <br>
+        <div>
+        <label for="asistencia">Asistencia (%):</label>
+        <input type="number" id="asistencia" name="asistencia" required>
+        </div>
+        <br>
+        <button type="submit">Enviar</button>
+    </form>
+    </div>
+    <br>
+    <div>
+    {% if mensajeError %}
+    <div>
+        {{ mensajeError }}
+    </div>
+    {% endif %}
+    {% if resultado %}
+    <div>
+        <p>Tu nota promedio es: {{promedio}}</p>
+        <p>Estado final: <strong>{{ resultado }}</strong></p>
+    </div>
+    {% endif %}
+    </div>
+</div>
+</body>
+</html>

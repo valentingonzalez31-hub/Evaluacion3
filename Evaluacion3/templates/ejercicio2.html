@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio2</title>
+    <link rel="stylesheet" type="text/css" href="/static/css/style.css">
+</head>
+<body>
+<div class="contenedor">
+    <div>
+    <form action ="/ejercicio2" method="POST">
+        <div><a href="/" class="btn">Ejercicios</a></div>
+        <br>
+        <div>
+            <label for="nombre1">Nombre 1:</label>
+            <input type="text" id="nombre1" name="nombre1">
+        </div>
+        <br>
+        <div>
+            <label for="nombre2">Nombre 2:</label>
+            <input type="text" id="nombre2" name="nombre2">
+        </div>
+        <br>
+        <div>
+            <label for="nombre3">Nombre 3:</label>
+            <input type="text" id="nombre3" name="nombre3">
+        </div>
+        <br>
+        <button type="submit">Enviar</button>
+    </form>
+    </div>
+    <br>
+    <div>
+    {% if mensajeError %}
+    <div>{{ mensajeError }}</div>
+    {% endif %}
+
+    {% if nombreMayor %}
+      <div>
+        <p>El nombre con mayor cantidad de caracteres es: {{ nombreMayor }}</p>
+        <p>El nombre tiene: {{ cantidadMayor }} caracteres</p>
+      </div>
+    {% endif %}
+    </div>
+</div>
+</body>
+</html>
